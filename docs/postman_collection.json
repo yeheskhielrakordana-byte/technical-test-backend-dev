@@ -1,0 +1,89 @@
+{
+  "info": {
+    "name": "Courier Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000/api" }
+  ],
+  "item": [
+    {
+      "name": "List Couriers (Default Sort Name ASC)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{base_url}}/couriers?per_page=10&page=1"
+      }
+    },
+    {
+      "name": "List Couriers (Sort by Registered At DESC)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{base_url}}/couriers?sort_by=registered_at&sort_dir=desc"
+      }
+    },
+    {
+      "name": "Search Couriers (?search=budi+agung)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{base_url}}/couriers?search=budi+agung"
+      }
+    },
+    {
+      "name": "Filter Couriers by Level (?level=2,3)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{base_url}}/couriers?level=2,3"
+      }
+    },
+    {
+      "name": "Show Courier Detail",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{base_url}}/couriers/1"
+      }
+    },
+    {
+      "name": "Create Courier",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"courier_code\": \"KUR-9001\",\n  \"name\": \"Siti Rahmawati\",\n  \"email\": \"siti.rahmawati@example.com\",\n  \"phone\": \"081298765432\",\n  \"level\": 3,\n  \"vehicle_type\": \"motorcycle\",\n  \"license_plate\": \"B 5678 DEF\",\n  \"address\": \"Jl. Thamrin No. 20, Jakarta\",\n  \"is_active\": true\n}"
+        },
+        "url": "{{base_url}}/couriers"
+      }
+    },
+    {
+      "name": "Update Courier",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Siti Rahmawati Updated\",\n  \"level\": 4,\n  \"vehicle_type\": \"car\"\n}"
+        },
+        "url": "{{base_url}}/couriers/1"
+      }
+    },
+    {
+      "name": "Delete Courier",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{base_url}}/couriers/1"
+      }
+    }
+  ]
+}
